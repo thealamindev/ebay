@@ -1,0 +1,109 @@
+############
+### Auth ###
+############
+
+Base URL: http://localhost:3000/api/v1/auth
+
+POST /signup
+Body:
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john@example.com",
+  "password": "password123"
+}
+URL: http://localhost:3000/api/v1/auth/signup
+
+POST /otpverify
+Body:
+{
+  "email": "john@example.com",
+  "otp": "123456"
+}
+URL: http://localhost:3000/api/v1/auth/otpverify
+
+POST /resendotp
+Body:
+{
+  "email": "john@example.com"
+}
+URL: http://localhost:3000/api/v1/auth/resendotp
+
+POST /login
+Body:
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+URL: http://localhost:3000/api/v1/auth/login
+
+POST /logout
+URL: http://localhost:3000/api/v1/auth/logout
+
+GET /dashboard (Requires Auth)
+URL: http://localhost:3000/api/v1/auth/dashboard
+
+
+################
+### Category ###
+################
+
+Base URL: http://localhost:3000/api/v1/category
+
+POST /createcategory
+Body:
+{
+  "name": "Electronics",
+  "description": "Gadgets and tech"
+}
+URL: http://localhost:3000/api/v1/category/createcategory
+
+GET /allcaegorylist
+URL: http://localhost:3000/api/v1/category/allcaegorylist
+
+POST /createsubcategory
+Body:
+{
+  "name": "Smartphones",
+  "description": "Mobile devices",
+  "categoryId": "CATEGORY_ID_HERE"
+}
+URL: http://localhost:3000/api/v1/category/createsubcategory
+
+GET /allsubcaegorylist
+URL: http://localhost:3000/api/v1/category/allsubcaegorylist
+
+PATCH /updatecategory/:id
+Body:
+{
+  "name": "Updated Electronics",
+  "description": "Updated description"
+}
+URL: http://localhost:3000/api/v1/category/updatecategory/:id
+
+DELETE /deletecategory/:id
+URL: http://localhost:3000/api/v1/category/deletecategory/:id
+
+DELETE /deleteallcategory
+URL: http://localhost:3000/api/v1/category/deleteallcategory
+
+
+###############
+### Product ###
+###############
+
+Base URL: http://localhost:3000/api/v1/product
+
+POST /createproduct (FormData with 'image' file)
+Body (raw/json for other fields):
+{
+  "name": "iPhone 15",
+  "description": "Latest Apple phone",
+  "price": 999,
+  "size": "Regular",
+  "color": "Black",
+  "ram": "8GB",
+  "storage": "128GB",
+  "category": "Smartphones"
+}
+URL: http://localhost:3000/api/v1/product/createproduct
