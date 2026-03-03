@@ -32,7 +32,7 @@ const Sidebar = () => {
         </Link>
 
         <Link to="/products" className="flex gap-2 p-2 hover:bg-muted rounded">
-          <Package size={18} /> Products
+          <Package size={18} /> Add Products
         </Link>
 
         <Link to="/customers" className="flex gap-2 p-2 hover:bg-muted rounded">

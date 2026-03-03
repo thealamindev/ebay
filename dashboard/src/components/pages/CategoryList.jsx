@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
@@ -8,23 +8,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
-import { Button } from "@/components/ui/button";
-import { MoreHorizontal } from "lucide-react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 const CategoryList = () => {
-  useEffect(async () => {
-    const data = await axios.get(
-      "http://localhost:3000/api/v1/category/allcaegorylist",
-    );
-    const finalData = data.data.data
-    return finalData
+  const [categories, setCategories] = useState([]);
+  useEffect(() => {
+    axios
+      .get("http://localhost:3000/api/v1/category/allcaegorylist")
+      .then((res) => setCategories(res.data.data));
   }, []);
 
   return (
@@ -41,32 +33,29 @@ const CategoryList = () => {
           </TableHeader>
 
           <TableBody>
-            {finalData.map((item) => (
+            {categories.map((item) => (
               <TableRow>
                 <TableCell className="font-medium">
                   <span>{item.name}</span>
                 </TableCell>
 
                 <TableCell className="max-w-md truncate">
-                  <span>sdfdf</span>
+                  <span>{item.description}</span>
                 </TableCell>
 
                 <TableCell className="text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
-                        <MoreHorizontal size={18} />
-                      </Button>
-                    </DropdownMenuTrigger>
-
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-
-                      <DropdownMenuItem className="text-red-500">
+                  <div className="flex justify-end gap-x-2">
+                    <Link to={`/updatecategory/${item._id}`}>
+                      <button className="py-3 px-4 bg-green-500 rounded-lg text-white">
+                        Edit
+                      </button>
+                    </Link>
+                    <Link to={""}>
+                      <button className="py-3 px-4 bg-red-500 rounded-lg text-white">
                         Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                      </button>
+                    </Link>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
